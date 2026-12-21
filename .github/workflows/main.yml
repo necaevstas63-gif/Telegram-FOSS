@@ -13,7 +13,7 @@ jobs:
           submodules: recursive
 
       - name: Install yasm and cmake
-        run: sudo apt-get update && sudo apt-get install -y yasm cmake ninja-build
+        run: sudo apt-get update && sudo apt-get install -y yasm cmake ninja-build golang-go
 
       - name: Set up JDK 11
         uses: actions/setup-java@v4
@@ -32,14 +32,10 @@ jobs:
           export NDK=${{ steps.setup-ndk.outputs.ndk-path }}
           export ANDROID_NDK_HOME=${{ steps.setup-ndk.outputs.ndk-path }}
           export ANDROID_NDK_ROOT=${{ steps.setup-ndk.outputs.ndk-path }}
+          git submodule update --init --recursive
           cd TMessagesProj/jni
           chmod +x *.sh
           ./build_boringssl.sh
-          for arch in armeabi-v7a arm64-v8a x86 x86_64; do
-            mkdir -p boringssl/build/$arch/ssl boringssl/build/$arch/crypto
-            find boringssl -path "*$arch*" -name "libssl.a" -exec cp -n {} boringssl/build/$arch/ssl/ \;
-            find boringssl -path "*$arch*" -name "libcrypto.a" -exec cp -n {} boringssl/build/$arch/crypto/ \;
-          done
           ./build_ffmpeg_clang.sh
           ./build_libvpx_clang.sh
 
