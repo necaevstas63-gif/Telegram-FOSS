@@ -46,11 +46,15 @@ jobs:
           done
           ./build_ffmpeg_clang.sh
           for arch in armeabi-v7a arm64-v8a x86 x86_64; do
-            mkdir -p ffmpeg/build/$arch/include ffmpeg/include
+            mkdir -p ffmpeg/build/$arch/include
             cp -rn ffmpeg/libav* ffmpeg/libsw* ffmpeg/build/$arch/include/ 2>/dev/null || true
-            cp -rn ffmpeg/libav* ffmpeg/libsw* ffmpeg/include/ 2>/dev/null || true
           done
           ./build_libvpx_clang.sh
+
+      - name: Patch CMakeLists for C++17 register compatibility
+        run: |
+          sed -i 's/-std=c++17/-std=c++14 -Wno-register/g' TMessagesProj/CMakeLists.txt
+          sed -i 's/-std=c++1z/-std=c++14 -Wno-register/g' TMessagesProj/CMakeLists.txt
 
       - name: Create API_KEYS file
         run: |
