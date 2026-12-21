@@ -59,10 +59,10 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build Debug APK
-        run: ./gradlew assembleArm64Debug
+        run: ./gradlew assembleA64Debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: TelegramMod-APK
-          path: TMessagesProj_App/build/outputs/apk/arm64/debug/*.apk
+          path: TMessagesProj_App/build/outputs/apk/a64/debug/*.apk
