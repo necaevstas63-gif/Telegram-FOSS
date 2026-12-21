@@ -46,7 +46,7 @@ jobs:
           done
           ./build_ffmpeg_clang.sh
           for dir in ffmpeg/build/*/include/libavformat; do
-            cp -f ffmpeg/libavformat/isom.h "$dir/"
+            cp -n ffmpeg/libavformat/*.h "$dir/"
           done
           ./build_libvpx_clang.sh
 
