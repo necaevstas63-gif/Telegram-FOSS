@@ -37,7 +37,6 @@ jobs:
           ./build_boringssl.sh
           ./build_ffmpeg_clang.sh
           ./build_libvpx_clang.sh
-          find boringssl -name "libssl.a" -o -name "libcrypto.a"
 
       - name: Create API_KEYS file
         run: |
@@ -48,10 +47,10 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build Debug APK
-        run: ./gradlew assembleArm64_v8aDebug
+        run: ./gradlew assembleAfatDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: TelegramMod-APK
-          path: TMessagesProj_App/build/outputs/apk/arm64_v8a/debug/*.apk
+          path: TMessagesProj_App/build/outputs/apk/afat/debug/*.apk
