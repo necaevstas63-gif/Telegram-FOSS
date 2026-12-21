@@ -23,6 +23,11 @@ jobs:
         with:
           ndk-version: r21e
 
+      - name: Create API_KEYS file
+        run: |
+          echo "APP_ID = 4" > API_KEYS
+          echo "APP_HASH = \"014b35b6184100b085b0d0572f9b5103\"" >> API_KEYS
+
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
@@ -34,3 +39,4 @@ jobs:
         with:
           name: TelegramMod-APK
           path: TMessagesProj/build/outputs/apk/foss/debug/*.apk
+
