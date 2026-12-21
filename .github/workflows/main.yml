@@ -35,11 +35,14 @@ jobs:
           git submodule update --init --recursive
           cd TMessagesProj/jni
           chmod +x *.sh
-          ./build_boringssl.sh
           for arch in armeabi-v7a arm64-v8a x86 x86_64; do
-            mkdir -p boringssl/build/$arch/ssl boringssl/build/$arch/crypto
-            find boringssl -path "*$arch*" -name "libssl.a" -exec cp -n {} boringssl/build/$arch/ssl/ \;
-            find boringssl -path "*$arch*" -name "libcrypto.a" -exec cp -n {} boringssl/build/$arch/crypto/ \;
+            mkdir -p boringssl/build/$arch
+            cmake -B boringssl/build/$arch -S boringssl \
+              -DANDROID_ABI=$arch \
+              -DCMAKE_TOOLCHAIN_FILE=$NDK/build/cmake/android.toolchain.cmake \
+              -DANDROID_NATIVE_API_LEVEL=21 \
+              -GNinja
+            ninja -C boringssl/build/$arch ssl crypto
           done
           ./build_ffmpeg_clang.sh
           ./build_libvpx_clang.sh
