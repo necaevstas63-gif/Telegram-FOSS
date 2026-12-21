@@ -19,13 +19,16 @@ jobs:
           distribution: 'temurin'
 
       - name: Setup Android NDK
+        id: setup-ndk
         uses: nttld/setup-ndk@v1
         with:
           ndk-version: r21e
 
       - name: Build BoringSSL and FFmpeg
         run: |
-          export NDK=$ANDROID_NDK_HOME
+          export NDK=${{ steps.setup-ndk.outputs.ndk-path }}
+          export ANDROID_NDK_HOME=${{ steps.setup-ndk.outputs.ndk-path }}
+          export ANDROID_NDK_ROOT=${{ steps.setup-ndk.outputs.ndk-path }}
           cd TMessagesProj/jni
           chmod +x build_boringssl.sh build_ffmpeg_clang.sh
           ./build_boringssl.sh
