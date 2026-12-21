@@ -24,15 +24,16 @@ jobs:
         with:
           ndk-version: r21e
 
-      - name: Build BoringSSL and FFmpeg
+      - name: Build Native Libraries
         run: |
           export NDK=${{ steps.setup-ndk.outputs.ndk-path }}
           export ANDROID_NDK_HOME=${{ steps.setup-ndk.outputs.ndk-path }}
           export ANDROID_NDK_ROOT=${{ steps.setup-ndk.outputs.ndk-path }}
           cd TMessagesProj/jni
-          chmod +x build_boringssl.sh build_ffmpeg_clang.sh
+          chmod +x *.sh
           ./build_boringssl.sh
           ./build_ffmpeg_clang.sh
+          ./build_libvpx_clang.sh
 
       - name: Create API_KEYS file
         run: |
