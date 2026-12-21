@@ -50,6 +50,7 @@ jobs:
             cp -rn ffmpeg/libav* ffmpeg/libsw* ffmpeg/build/$arch/include/ 2>/dev/null || true
             find ffmpeg -path "*$arch*" -name "config.h" -exec cp -f {} ffmpeg/build/$arch/include/ \;
             find ffmpeg -name "config.h" -exec cp -n {} ffmpeg/build/$arch/include/ \;
+            sed -i '247s/^/\/\/ /' ffmpeg/build/$arch/include/libavformat/isom.h
           done
           ./build_libvpx_clang.sh
 
