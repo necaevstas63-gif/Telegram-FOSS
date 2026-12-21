@@ -36,6 +36,11 @@ jobs:
           cd TMessagesProj/jni
           chmod +x *.sh
           ./build_boringssl.sh
+          for arch in armeabi-v7a arm64-v8a x86 x86_64; do
+            mkdir -p boringssl/build/$arch/ssl boringssl/build/$arch/crypto
+            find boringssl -path "*$arch*" -name "libssl.a" -exec cp -n {} boringssl/build/$arch/ssl/ \;
+            find boringssl -path "*$arch*" -name "libcrypto.a" -exec cp -n {} boringssl/build/$arch/crypto/ \;
+          done
           ./build_ffmpeg_clang.sh
           ./build_libvpx_clang.sh
 
